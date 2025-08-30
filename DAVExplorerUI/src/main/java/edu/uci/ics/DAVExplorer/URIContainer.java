@@ -53,22 +53,12 @@ public class URIContainer
      */
     static
     {
-        // the nearest thing to atexit() in JDK 1.2 and below
-        // JDK 1.3 and above have Runtime.getRuntime().addShutdownHook()
-        URISaver = new Object()
-        {
-            public void finalize()
-            {
+        Runtime.getRuntime().addShutdownHook(new Thread(new Runnable() {
+            @Override
+            public void run() {
                 saveURIs();
             }
-        };
-        try
-        {
-            System.runFinalizersOnExit(true);
-        }
-        catch( Throwable t )
-        {
-        }
+        }));
     }
 
 

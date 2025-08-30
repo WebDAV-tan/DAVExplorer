@@ -129,14 +129,12 @@ public class CookieModule implements HTTPClientModule
 
 	    // the nearest thing to atexit() I know of...
 
-	    cookieSaver = new Object()
-		{
-		    public void finalize() { saveCookies(); }
-		};
-	    try
-		{ System.runFinalizersOnExit(true); }
-	    catch (Throwable t)
-		{ }
+	    Runtime.getRuntime().addShutdownHook(new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    saveCookies();
+                }
+            }));
 	}
     }
 
